@@ -55,8 +55,9 @@ class LumenRenderersFactory(
         out: ArrayList<Renderer>
     ) {
         val preferSw = modeProvider() == DecoderMode.SOFTWARE
+        @Suppress("DEPRECATION")
         val ffmpegRenderer = runCatching {
-            FfmpegAudioRenderer(context, eventHandler, eventListener, dialogueBoostProcessor)
+            FfmpegAudioRenderer(eventHandler, eventListener, dialogueBoostProcessor)
         }.getOrNull()
 
         if (preferSw && ffmpegRenderer != null) {

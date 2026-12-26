@@ -48,7 +48,7 @@ object MotionTokens {
             stiffness = 440f
         )
 
-    fun modeFade(powerSaveMode: Boolean): AnimationSpec<Float> =
+    fun modeFade(powerSaveMode: Boolean): FiniteAnimationSpec<Float> =
         if (powerSaveMode) snap()
         else tween(durationMillis = MODE_SWITCH_FADE_MS)
 

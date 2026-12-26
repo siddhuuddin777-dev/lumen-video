@@ -111,7 +111,7 @@ class YtDlpExtractor @Inject constructor(
                 abrKbps = f.abr,
                 tbrKbps = f.tbr,
                 fileSize = f.fileSize,
-                fileSizeApproximate = f.fileSizeApproximate,
+                fileSizeApprox = f.fileSizeApproximate,
                 note = f.formatNote
             )
         }.filter { it.formatId.isNotBlank() }
