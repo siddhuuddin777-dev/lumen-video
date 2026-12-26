@@ -26,12 +26,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Android 17 (API 37.0) platform & build-tools
+      - name: Install Android 17 (API 37.1) platform & build-tools
         run: |
           SDKMGR="$(command -v sdkmanager || find "${ANDROID_HOME}/cmdline-tools" -name sdkmanager -type f | sort -V | tail -n 1)"
           echo "Using sdkmanager: $SDKMGR"
           yes | "$SDKMGR" --licenses > /dev/null || true
-          "$SDKMGR" "platforms;android-37.0" "build-tools;37.0.0"
+          "$SDKMGR" "platforms;android-37.1" "build-tools;37.0.0"
 
       - name: Set up Gradle 9.5.0
         uses: gradle/actions/setup-gradle@v4
